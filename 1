@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة نبض مصر الإخبارية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f2f5;
+        }
+        /* تأثيرات حركة شريط الأخبار */
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(100%, 0, 0); }
+        }
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+        .ticker-move:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="#" class="flex items-center gap-2 text-red-600 font-black text-2xl tracking-wide">
+                    <i class="fa-solid fa-bolt-lightning text-3xl"></i>
+                    <span>نبض مصر</span>
+                </a>
+                <div class="relative hidden sm:block">
+                    <input type="text" placeholder="ابحث في الأخبار والمقالات..." class="bg-gray-100 text-sm rounded-full py-2 pr-10 pl-4 w-60 md:w-72 focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-gray-400 text-sm"></i>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 md:gap-3">
+                <button class="bg-red-50 text-red-600 px-3.5 py-1.5 rounded-full text-sm font-bold flex items-center gap-1.5 hover:bg-red-100 transition-colors">
+                    <i class="fa-solid fa-fire"></i>
+                    <span class="hidden md:inline">التريند</span>
+                </button>
+                <button class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="flex items-center gap-2 pr-2 border-r border-gray-200">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Admin" class="w-9 h-9 rounded-full object-cover border border-red-500">
+                    <span class="hidden lg:block text-sm font-bold text-gray-700">أبو داليدا (المدير)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-red-600 text-white text-sm py-2 px-4 flex items-center shadow-inner">
+        <div class="flex items-center gap-1.5 font-bold bg-black/25 px-2.5 py-0.5 rounded text-xs ml-3 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+            عاجل نبض مصر
+        </div>
+        <div class="ticker-wrap w-full font-semibold">
+            <div class="ticker-move">
+                🔴 تحديثات اقتصادية هامة حول أسعار الذهب والعملات اليوم &nbsp;&nbsp;|&nbsp;&nbsp; 🔴 وزارة التعليم تعلن تفاصيل ومواعيد العام الدراسي الجديد &nbsp;&nbsp;|&nbsp;&nbsp; 🔴 استعدادات خاصة لانطلاق الجولة القادمة من الدوري المصري
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-2 sm:px-4 py-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+
+        <aside class="hidden md:block md:col-span-3 space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200/80">
+                <h3 class="font-bold text-gray-900 mb-3 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-red-500"></i> أقسام نبض مصر
+                </h3>
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl bg-red-50 text-red-600 font-bold transition-all">
+                        <i class="fa-solid fa-newspaper w-5"></i> كل التغطيات
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 text-gray-600 font-semibold transition-all">
+                        <i class="fa-solid fa-chart-line w-5 text-green-600"></i> مال واقتصاد
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 text-gray-600 font-semibold transition-all">
+                        <i class="fa-solid fa-futbol w-5 text-blue-600"></i> رياضة
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 text-gray-600 font-semibold transition-all">
+                        <i class="fa-solid fa-pen-nib w-5 text-purple-600"></i> مقالات ورأي
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 text-gray-600 font-semibold transition-all">
+                        <i class="fa-solid fa-microchip w-5 text-amber-600"></i> تكنولوجيا
+                    </a>
+                </nav>
+            </div>
+
+            <div class="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-4 shadow-sm">
+                <h4 class="text-sm font-bold text-gray-300 mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved text-red-400"></i> مركز التحكم
+                </h4>
+                <div class="grid grid-cols-2 gap-2 text-center mt-3">
+                    <div class="bg-white/10 p-2.5 rounded-xl backdrop-blur-sm">
+                        <span class="block text-xl font-black text-red-400" id="postCount">2</span>
+                        <span class="text-xs text-gray-300">أخبار منشورة</span>
+                    </div>
+                    <div class="bg-white/10 p-2.5 rounded-xl backdrop-blur-sm">
+                        <span class="block text-xl font-black text-green-400">12.4k</span>
+                        <span class="text-xs text-gray-300">مشاهدات اليوم</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="col-span-12 md:col-span-6 space-y-6">
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
+                <div class="flex items-center gap-3 mb-3">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Admin" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-900 leading-tight">أبو داليدا</h4>
+                        <span class="text-xs text-gray-500 font-medium">نشر خبر رسمي أو مقال</span>
+                    </div>
+                </div>
+
+                <form id="postForm" class="space-y-3">
+                    <input type="text" id="postTitle" placeholder="عنوان الخبر أو المقال الرئيسي..." required class="w-full text-base font-bold bg-gray-50 rounded-xl px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-red-500 focus:bg-white">
+                    
+                    <textarea id="postContent" rows="3" placeholder="اكتب تفاصيل المحتوى والخبر هنا..." required class="w-full bg-gray-50 rounded-xl p-4 text-sm border border-gray-200 focus:outline-none focus:border-red-500 focus:bg-white resize-none"></textarea>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <select id="postCategory" class="bg-gray-50 border border-gray-200 text-xs font-bold rounded-xl px-3 py-2 text-gray-700 focus:outline-none">
+                            <option value="عاجل">🚨 تصنيف: عاجل</option>
+                            <option value="اقتصاد">💰 تصنيف: اقتصاد</option>
+                            <option value="رياضة">⚽ تصنيف: رياضة</option>
+                            <option value="مقالات">✍️ تصنيف: مقال رأي</option>
+                        </select>
+                        <input type="url" id="postImage" placeholder="رابط صورة الغلاف (اختياري)..." class="bg-gray-50 border border-gray-200 text-xs rounded-xl px-3 py-2 focus:outline-none">
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between border-t border-gray-100">
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-lock text-gray-400"></i> نشر بصلاحية الإدارة</span>
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-2 rounded-xl text-sm transition shadow-md shadow-red-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane text-xs"></i> نشر فوراً
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="postsFeed" class="space-y-5">
+
+                <article class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900 flex items-center gap-1.5">
+                                    نبض مصر الإخباري
+                                    <i class="fa-solid fa-circle-check text-blue-500 text-xs"></i>
+                                </h4>
+                                <p class="text-xs text-gray-400">منذ 15 دقيقة • <span class="bg-red-50 text-red-600 font-bold px-1.5 py-0.5 rounded">عاجل</span></p>
+                            </div>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-ellipsis"></i></button>
+                    </div>
+
+                    <div class="px-4 pb-3">
+                        <h2 class="text-lg font-bold text-gray-900 mb-1.5">مشروعات قومية جديدة لتطوير البنية التحتية والموانئ</h2>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            أعلنت الجهات المعنية اليوم عن بدء تنفيذ حزمة جديدة من المشروعات التنموية الكبرى التي تستهدف تعزيز الاستثمارات وتسهيل حركة التجارة الخارجية والصادرات.
+                        </p>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=800&auto=format&fit=crop&q=80" alt="News Image" class="w-full h-64 object-cover">
+
+                    <div class="p-3 border-t border-gray-100 flex items-center justify-around text-gray-500 font-semibold text-sm">
+                        <button onclick="toggleLike(this)" class="flex items-center gap-2 hover:text-red-600 transition">
+                            <i class="fa-regular fa-heart text-base"></i> <span>245 إعجاب</span>
+                        </button>
+                        <button class="flex items-center gap-2 hover:text-blue-600 transition">
+                            <i class="fa-regular fa-comment text-base"></i> <span>38 تعليق</span>
+                        </button>
+                        <button class="flex items-center gap-2 hover:text-green-600 transition">
+                            <i class="fa-regular fa-share-from-square text-base"></i> <span>مشاركة</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <aside class="hidden lg:block lg:col-span-3 space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200/80">
+                <h3 class="font-bold text-gray-900 mb-3 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-trend-up text-red-500"></i> الأكثر قراءة الآن
+                </h3>
+                <div class="space-y-3">
+                    <a href="#" class="block group">
+                        <span class="text-xs text-red-600 font-bold block mb-0.5"># اقتصاد</span>
+                        <h4 class="text-xs font-bold text-gray-800 group-hover:text-red-600 transition leading-snug">توقعات أسعار الفائدة والذهب خلال الربع القادم</h4>
+                    </a>
+                    <hr class="border-gray-100">
+                    <a href="#" class="block group">
+                        <span class="text-xs text-blue-600 font-bold block mb-0.5"># رياضة</span>
+                        <h4 class="text-xs font-bold text-gray-800 group-hover:text-red-600 transition leading-snug">تشكيلة المنتخب الوطني وموعد المعسكر المغلق القادم</h4>
+                    </a>
+                    <hr class="border-gray-100">
+                    <a href="#" class="block group">
+                        <span class="text-xs text-purple-600 font-bold block mb-0.5"># مقال اليوم</span>
+                        <h4 class="text-xs font-bold text-gray-800 group-hover:text-red-600 transition leading-snug">مستقبل الذكاء الاصطناعي وصناعة المحتوى العربي</h4>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 text-center">
+                <i class="fa-solid fa-envelope-open-text text-3xl text-red-500 mb-2"></i>
+                <h4 class="font-bold text-sm text-gray-800">نشرة نبض مصر</h4>
+                <p class="text-xs text-gray-500 mb-3">اشترك لتوصلك ملخصات الأخبار أولاً بأول</p>
+                <input type="email" placeholder="بريدك الإلكتروني" class="w-full bg-gray-50 text-xs px-3 py-2 rounded-xl border border-gray-200 mb-2 text-center focus:outline-none focus:border-red-500">
+                <button class="w-full bg-gray-900 text-white text-xs font-bold py-2 rounded-xl hover:bg-black transition">اشتراك</button>
+            </div>
+            
+            <p class="text-center text-xs text-gray-400 font-medium">جميع الحقوق محفوظة © منصة نبض مصر 2026</p>
+        </aside>
+
+    </div>
+
+    <script>
+        let currentPostCount = 1;
+
+        // دالة نشر الأخبار والمقالات الجديدة
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            const category = document.getElementById('postCategory').value;
+            let image = document.getElementById('postImage').value;
+
+            // صورة افتراضية لو مفيش صورة
+            if (!image) {
+                image = "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=800&auto=format&fit=crop&q=80";
+            }
+
+            const feed = document.getElementById('postsFeed');
+
+            // إنشاء هيكل البوست الجديد
+            const newPost = document.createElement('article');
+            newPost.className = "bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden animate-fade-in";
+            newPost.innerHTML = `
+                <div class="p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover border border-red-500">
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-900 flex items-center gap-1.5">
+                                أبو داليدا (إدارة نبض مصر)
+                                <i class="fa-solid fa-circle-check text-blue-500 text-xs"></i>
+                            </h4>
+                            <p class="text-xs text-gray-400">الآن • <span class="bg-red-50 text-red-600 font-bold px-1.5 py-0.5 rounded">${category}</span></p>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+                <div class="px-4 pb-3">
+                    <h2 class="text-lg font-bold text-gray-900 mb-1.5">${title}</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">${content}</p>
+                </div>
+                <img src="${image}" alt="Post Image" class="w-full h-64 object-cover">
+                <div class="p-3 border-t border-gray-100 flex items-center justify-around text-gray-500 font-semibold text-sm">
+                    <button onclick="toggleLike(this)" class="flex items-center gap-2 hover:text-red-600 transition">
+                        <i class="fa-regular fa-heart text-base"></i> <span>0 إعجاب</span>
+                    </button>
+                    <button class="flex items-center gap-2 hover:text-blue-600 transition">
+                        <i class="fa-regular fa-comment text-base"></i> <span>0 تعليق</span>
+                    </button>
+                    <button class="flex items-center gap-2 hover:text-green-600 transition">
+                        <i class="fa-regular fa-share-from-square text-base"></i> <span>مشاركة</span>
+                    </button>
+                </div>
+            `;
+
+            // إضافة البوست في بداية القائمة
+            feed.prepend(newPost);
+
+            // تحديث العداد وتفريغ الفورم
+            currentPostCount++;
+            document.getElementById('postCount').innerText = currentPostCount;
+            this.reset();
+        });
+
+        // دالة التفاعل (لايك)
+        function toggleLike(btn) {
+            const icon = btn.querySelector('i');
+            const countSpan = btn.querySelector('span');
+            let count = parseInt(countSpan.innerText);
+
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid', 'text-red-600');
+                btn.classList.add('text-red-600');
+                countSpan.innerText = (count + 1) + ' إعجاب';
+            } else {
+                icon.classList.remove('fa-solid', 'text-red-600');
+                icon.classList.add('fa-regular');
+                btn.classList.remove('text-red-600');
+                countSpan.innerText = Math.max(0, count - 1) + ' إعجاب';
+            }
+        }
+    </script>
+</body>
+</html>
